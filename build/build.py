@@ -154,7 +154,7 @@ def layout(*, path, title, description, body, current="", schema=None, og_type="
   </div>
   <div class="wrap disclosure">
     <p>Some links on this site are affiliate links. If you {BOOK_WORD} through them we may earn a commission, at no extra cost to you.</p>
-    <p>&copy; {date.today().year} {SITE_NAME}. Published by NGM Holdings Inc.</p>
+    <p>&copy; {date.today().year} {SITE_NAME}. Published by <a href="https://nortongm.com/" rel="noopener">NGM Holdings Inc</a>.</p>
   </div>
 </footer>
 </body>

@@ -52,7 +52,7 @@ HUBS = {
 }
 
 ABOUT = """
-<p>Kyushu Visitor Guide is a practical travel guide to Kyushu, Japan's third-largest island, published by NGM Holdings Inc. Our sister sites are <a href="https://okinawaislandguide.com/" rel="noopener" target="_blank">Okinawa Island Guide</a> and <a href="https://hokkaidovisitorguide.com/" rel="noopener" target="_blank">Hokkaido Visitor Guide</a>.</p>
+<p>Kyushu Visitor Guide is a practical travel guide to Kyushu, Japan's third-largest island, published by <a href="https://nortongm.com/" rel="noopener">NGM Holdings Inc</a>. Our sister sites are <a href="https://okinawaislandguide.com/" rel="noopener" target="_blank">Okinawa Island Guide</a> and <a href="https://hokkaidovisitorguide.com/" rel="noopener" target="_blank">Hokkaido Visitor Guide</a>.</p>
 <h2 id="standards">How we keep it accurate</h2>
 <ul>
   <li>Every price, timetable and booking rule comes from the official source where one exists, and each page lists its sources.</li>
