@@ -24,6 +24,13 @@ SITE_LEVEL_ONLY = {"contenedorpro.com", "travelingmailbox.com", "www.italki.com"
 # Travelpayouts brands that only offer ready-made links (no per-page sub-ID possible).
 TPX_SHARED_OK = {"gigsky.tpx.lu"}
 
+
+# Travelpayouts full links (tp.media/r?campaign_id=...): the build sets sub_id per page and brand,
+# e.g. kvg-onsen-beppu-kkday, so no per-page short link has to be made by hand.
+TP_BRANDS = {"137": "klook", "633": "kkday", "89": "tiqets", "541": "airalo", "629": "saily", "224": "yesim",
+             "627": "welcomepickups", "1": "kiwitaxi", "147": "gettransfer", "172": "qeeq", "10": "economybookings",
+             "87": "localrent", "222": "getrentacar", "100": "aviasales", "111": "kiwi", "209": "radicalstorage"}
+
 _TPX_PAGES = defaultdict(set)
 _ERRORS = []
 
@@ -69,6 +76,10 @@ def tag_url(url, code, sub):
         return _set(url, subId1=sub), "page"
     if host == "www.internationalinsurance.com" and "a_bid=" in url:
         return _set(url, utm_campaign=sub), "page"
+    if host == "tp.media" and "marker=" in url:
+        cid = dict(up.parse_qsl(up.urlsplit(url).query)).get("campaign_id", "")
+        brand = TP_BRANDS.get(cid, "tp" + cid)
+        return _set(url, sub_id=f"{sub}-{brand}"[:100]), "page"
     if host.endswith("tpx.lu"):
         return url, "tpx"
     if host in SITE_LEVEL_ONLY:

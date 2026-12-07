@@ -6,8 +6,8 @@ sources [(name, url)], related [paths], checked (ISO date facts were last checke
 House rules: British/Canadian spelling. Every price, date and rule comes from a source listed
 on the page, checked on the date shown. Affiliate links use {AFF}; tracking.py adds the
 per-page sub-ID (kvg-<page>) at build time. No hotel affiliate links until a hotel programme
-approves the site. Travelpayouts links (Klook, Airalo, Aviasales) are added once the
-Kyushuvisitorguide project exists in Travelpayouts.
+approves the site. Travelpayouts links are full tp.media links made with tp(); tracking.py
+sets each one's sub_id to kvg-<page>-<brand> at build time.
 """
 from urllib.parse import quote
 
@@ -25,11 +25,34 @@ def viator(q, label):
             f'&campaign=kyushuvisitorguide" {AFF}>{label}</a>')
 
 
+# Travelpayouts (project Kyushuvisitorguide, trs 613349). Brand: (campaign_id, p).
+TP_TRS = 613349
+TP = {"klook": (137, 4110), "kkday": (633, 9074), "airalo": (541, 8310), "saily": (629, 8979), "yesim": (224, 5998),
+      "welcomepickups": (627, 8919), "kiwitaxi": (1, 647), "qeeq": (172, 4845), "economybookings": (10, 2018),
+      "aviasales": (100, 4114), "radicalstorage": (209, 5867)}
+
+
+def tp(brand, url, label):
+    c, p = TP[brand]
+    return (f'<a href="https://tp.media/r?campaign_id={c}&marker=796656&p={p}&trs={TP_TRS}'
+            f'&u={quote(url, safe="")}" {AFF}>{label}</a>')
+
+
+def klook(q, label):
+    return tp("klook", f"https://www.klook.com/en-US/search/result/?query={quote(q)}", label)
+
+
 def tours(q, what):
-    return f'<p class="book">{gyg(q, what + " on GetYourGuide")} &middot; {viator(q, "on Viator")}</p>'
+    return f'<p class="book">{gyg(q, what + " on GetYourGuide")} &middot; {viator(q, "on Viator")} &middot; {klook(q, "on Klook")}</p>'
 
 
-CARS = f'<a href="https://www.discovercars.com/japan?a_aid=panamaexpatlife" {AFF}>Compare car rental in Japan on Discover Cars</a>'
+ESIM = (f'<p class="book">{tp("airalo", "https://www.airalo.com/japan-esim", "Japan eSIMs on Airalo")} &middot; '
+        f'{tp("saily", "https://saily.com/esim-japan/", "on Saily")} &middot; {tp("yesim", "https://yesim.app/", "on Yesim")}</p>')
+
+
+CARS = (f'<a href="https://www.discovercars.com/japan?a_aid=panamaexpatlife" {AFF}>Compare car rental in Japan on Discover Cars</a>'
+        f' &middot; {tp("qeeq", "https://www.qeeq.com/", "on QEEQ")}'
+        f' &middot; {tp("economybookings", "https://www.economybookings.com/", "on EconomyBookings")}')
 INSURANCE = (f'<a href="https://safetywing.com/nomad-insurance?referenceID=26645558&utm_source=26645558&utm_medium=Ambassador" {AFF}>'
              'SafetyWing</a>')
 
@@ -113,8 +136,14 @@ PAGES = [
 "body": """
 <h2 id="fly">Flying in</h2>
 <p>Fukuoka Airport has international flights from across East and Southeast Asia and frequent domestic flights from Tokyo, Osaka and Sapporo. Travellers from North America, Europe and Australia usually connect through Tokyo, Seoul or another Asian hub. Kumamoto, Kagoshima, Nagasaki, Oita and Miyazaki also have airports, which work well if you plan to fly into one end of the island and out of the other.</p>
+<p class="book">""" + tp("aviasales", "https://www.aviasales.com/", "Search flights to Fukuoka on Aviasales") + """</p>
 <h2 id="airport">From Fukuoka Airport into the city</h2>
 <p>The domestic terminal sits directly above Fukuoka Airport Station on the subway's Airport Line. Hakata Station is two stops and about five minutes away, and Tenjin about 11 minutes; both cost ¥260. The international terminal is across the runway and has no subway station: take the free shuttle bus to the domestic terminal, or the Nishitetsu bus straight to Hakata Station (about 15 minutes).</p>
+<p>Arriving late, with children or with a lot of luggage? A pre-booked car meets you in the arrivals hall and drives you to your hotel.</p>
+<p class="book">""" + tp("welcomepickups", "https://www.welcomepickups.com/fukuoka/airport-taxi/", "Fukuoka Airport transfers on Welcome Pickups") + " &middot; " + tp("kiwitaxi", "https://kiwitaxi.com/", "on Kiwitaxi") + """</p>
+<h2 id="data">Mobile data</h2>
+<p>Free Wi-Fi is common in stations and hotels, but maps, train apps and translation work better with data of your own. A data-only eSIM can be installed before you fly and switched on when you land, as long as your phone supports eSIM and is unlocked.</p>
+""" + ESIM + """
 <h2 id="train">By Shinkansen from Tokyo, Osaka or Kyoto</h2>
 <p>Only the Nozomi runs directly from Tokyo to Hakata, stopping at Shinagawa, Shin-Yokohama, Nagoya, Kyoto, Shin-Osaka and Hiroshima. The trip takes about 4 hours 45 minutes to 5 hours; a reserved seat costs ¥23,810 one way. From Kyoto it takes about 2 hours 45 minutes. The <a href="/plan/getting-around/">JR Kyushu Rail Pass</a> does not cover the journey to Kyushu, only travel within it.</p>
 <h2 id="insurance">Travel insurance</h2>
@@ -152,6 +181,7 @@ PAGES = [
 <li><b>Northern Kyushu</b> (¥15,000 / ¥17,000 for 3 or 5 days): Fukuoka, Nagasaki, Kumamoto, Beppu and Yufuin. Up to six seat reservations.</li>
 <li><b>Southern Kyushu</b> (¥12,000 for 3 days): Kumamoto, Kagoshima, Miyazaki and the south. Up to six seat reservations.</li>
 </ul>
+<p class="book">""" + klook("JR Kyushu Rail Pass", "Compare JR Kyushu Rail Pass offers on Klook") + """</p>
 <p>The days are consecutive, and the pass is only for visitors on a temporary visitor stay. It is good value if you are covering distance: a return trip from Hakata to Kagoshima-Chuo alone comes close to the 3-day All Kyushu price.</p>
 <h2 id="shinkansen">The Kyushu Shinkansen</h2>
 <p>The Mizuho, the fastest train, links Hakata and Kumamoto in about 33 minutes and Kagoshima-Chuo in about 1 hour 16 to 20 minutes. To reach Nagasaki, take the Relay Kamome limited express to Takeo-Onsen and cross the platform to the Kamome Shinkansen; the whole trip takes about 1 hour 30 minutes.</p>
@@ -185,7 +215,7 @@ PAGES = [
 ],
 "body": """
 <h2 id="day1">Day 1: Fukuoka</h2>
-<p>Arrive at Fukuoka Airport, five minutes from Hakata Station. Spend the afternoon around Tenjin and Ohori Park, then eat at the <a href="/destinations/fukuoka/">yatai food stalls</a> in Nakasu.</p>
+<p>Arrive at Fukuoka Airport, five minutes from Hakata Station. Spend the afternoon around Tenjin and Ohori Park, then eat at the <a href="/destinations/fukuoka/">yatai food stalls</a> in Nakasu. Set up mobile data before you land (see <a href="/plan/getting-there/#data">getting there</a>).</p>
 <h2 id="day2">Days 2 and 3: Nagasaki</h2>
 <p>Take the Relay Kamome and the Kamome Shinkansen to Nagasaki (about 1 hour 30 minutes). Visit the Peace Park and the Atomic Bomb Museum, Glover Garden and the Chinatown. On day 3, join a <a href="/things-to-do/gunkanjima/">Gunkanjima (Battleship Island) tour</a> in the morning, and take the night view from Mount Inasa. See <a href="/destinations/nagasaki/">Nagasaki</a>.</p>
 <h2 id="day4">Day 4: Kumamoto</h2>
@@ -361,6 +391,7 @@ PAGES = [
 <h2 id="hells">The seven Hells of Beppu</h2>
 <p>Five hells sit within walking distance of each other in the Kannawa district: Umi Jigoku (Sea Hell, a cobalt-blue pond about 200 m deep), Oniishibozu Jigoku (bubbling grey mud), Shiraike Jigoku (White Pond), Kamado Jigoku (Cooking Pot Hell) and Oniyama Jigoku. The other two, Chinoike Jigoku (Blood Pond) and Tatsumaki Jigoku (a geyser), are in Shibaseki, about 3 km away by bus or a five-minute drive.</p>
 <p>A common ticket for all seven costs ¥2,200 for adults (high school age and over) and ¥1,100 for elementary and junior high students. If you only want two or three, pay at each gate instead.</p>
+<p class="book">""" + tp("kkday", "https://www.kkday.com/en/product/122902", "Beppu Hells common ticket on KKday") + """</p>
 <h2 id="bathe">Where to bathe</h2>
 <ul>
 <li><b>Takegawara Onsen</b>: a historic public bathhouse near Beppu Station, with a sand bath.</li>
@@ -501,6 +532,8 @@ PAGES = [
 <p>Nakasu, the island between the Naka and Hakata rivers, is the nightlife district and home to the riverside yatai. It is lively and central, but noisy late at night in parts.</p>
 <h2 id="tips">Tips</h2>
 <p>Book early for the Hakata Dontaku festival (early May) and Gion Yamakasa (July), and for weekends when concerts or baseball games are on.</p>
+<p>Station coin lockers at Hakata fill up quickly, especially the large ones. If you arrive before check-in or have a late flight out, you can book bag storage in shops and hotels near the station in advance.</p>
+<p class="book">""" + tp("radicalstorage", "https://radicalstorage.com/luggage-storage/fukuoka", "Book luggage storage in Fukuoka on Radical Storage") + """</p>
 """,
 "faq": [
     ("Is Hakata or Tenjin better to stay in?", "Hakata if you are taking trains around Kyushu; Tenjin if you want shopping and restaurants on your doorstep. They are five minutes apart by subway."),
