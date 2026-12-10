@@ -22,6 +22,9 @@ OUT = ROOT / "site"
 STATIC = ROOT / "build" / "static"
 CSS_VERSION = hashlib.md5((STATIC / "style.css").read_bytes()).hexdigest()[:8]
 PAGE_BY_PATH = {p["path"]: p for p in PAGES}
+from booking import STAY  # Booking.com (CJ) boxes
+for _path, _html in STAY.items():
+    PAGE_BY_PATH[_path]["body"] += _html
 
 
 def text(s):
