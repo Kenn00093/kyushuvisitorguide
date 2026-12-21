@@ -14,6 +14,8 @@ from urllib.parse import quote
 AFF = 'rel="sponsored nofollow noopener" target="_blank"'
 CHECKED = "2026-11-29"
 
+from insurance import insurance_table
+
 
 def gyg(q, label):
     return (f'<a href="https://www.getyourguide.com/s/?q={quote(q)}&partner_id=FSCTQJQ&utm_medium=online_publisher'
@@ -147,7 +149,7 @@ PAGES = [
 <h2 id="train">By Shinkansen from Tokyo, Osaka or Kyoto</h2>
 <p>Only the Nozomi runs directly from Tokyo to Hakata, stopping at Shinagawa, Shin-Yokohama, Nagoya, Kyoto, Shin-Osaka and Hiroshima. The trip takes about 4 hours 45 minutes to 5 hours; a reserved seat costs ¥23,810 one way. From Kyoto it takes about 2 hours 45 minutes. The <a href="/plan/getting-around/">JR Kyushu Rail Pass</a> does not cover the journey to Kyushu, only travel within it.</p>
 <h2 id="insurance">Travel insurance</h2>
-<p>Japan's hospitals are excellent but expensive for visitors without cover. {INSURANCE} sells travel medical insurance you can buy before you go or once you are already travelling. <a href="https://genki.world/products/traveler?with=panamaexpatlife" rel="sponsored nofollow noopener" target="_blank">Genki Traveler</a> is another option, sold as a monthly subscription for people up to 69.</p>
+<p>Japan's hospitals are excellent but expensive for visitors without cover; our <a href="/plan/travel-insurance/">Kyushu travel insurance guide</a> compares the options. {INSURANCE} sells travel medical insurance you can buy before you go or once you are already travelling. <a href="https://genki.world/products/traveler?with=panamaexpatlife" rel="sponsored nofollow noopener" target="_blank">Genki Traveler</a> is another option, sold as a monthly subscription for people up to 69.</p>
 <p>If you fly several times a year, an annual <a href="https://airhelp.tpx.lu/RZRNYqWm" rel="sponsored nofollow noopener" target="_blank">AirHelp+ or TravelPass membership</a> can sit alongside it. It pays set amounts for covered flight disruptions and lowers or removes AirHelp's fee on airline compensation claims, and some plans add Fast Track and airport lounge access. Most plans don't include medical cover, so it isn't a replacement for travel insurance.</p>
 <h2 id="sister">Combining Kyushu with Okinawa or Hokkaido</h2>
 <p>Fukuoka has direct flights to Naha and to Sapporo, so it is easy to add beaches or snow. See our sister sites, <a href="https://okinawaislandguide.com/plan/getting-there/" rel="noopener" target="_blank">Okinawa Island Guide</a> and <a href="https://hokkaidovisitorguide.com/plan/getting-there/" rel="noopener" target="_blank">Hokkaido Visitor Guide</a>.</p>
@@ -540,6 +542,45 @@ PAGES = [
 ],
 "sources": [SRC_AIRPORT, SRC_YATAI],
 "related": ["/destinations/fukuoka/", "/plan/getting-there/", "/plan/getting-around/"],
+},
+{
+"path": "/plan/travel-insurance/",
+"title": "Travel Insurance for Kyushu and Japan: What to Check Before You Go",
+"h1": "Travel insurance for Kyushu",
+"kicker": "Plan your trip",
+"description": "Travel insurance for Kyushu: why visitors need medical cover in Japan, what to check for typhoons, volcano hikes and driving, and the main insurance options side by side.",
+"lead": "Japan strongly recommends that every visitor has travel insurance, because you pay the full cost of any treatment yourself. For Kyushu, also check cover for typhoon delays in late summer and for hiking if you plan to walk around Aso, Kirishima or Yakushima.",
+"checked": "2026-12-21",
+"facts": [
+    ("Required", "No, but strongly recommended"),
+    ("Look for", "Medical cover, cashless treatment"),
+    ("Late summer", "Check typhoon delays"),
+    ("Ambulance", "Call 119"),
+],
+"body": """
+<h2 id="why">Why you need it in Japan</h2>
+<p>Medical care in Japan is very good but can be expensive, and visitors aren't covered by Japan's national health insurance. Since 2021, foreigners with unpaid medical bills in Japan may be refused entry on a later trip.</p>
+<h2 id="what">What to look for</h2>
+<ul>
+<li><b>Cashless treatment,</b> where the insurer pays the hospital directly. Otherwise you may have to pay up front, and some clinics don't take credit cards.</li>
+<li><b>Delays and cancellation:</b> typhoons in late summer can stop flights, ferries and trains. Travel medical plans may cover only a little of this, so check if you've prepaid hotels. See <a href="/plan/best-time-to-visit/">the best time to visit Kyushu</a>.</li>
+<li><b>Hiking and activities:</b> check that hiking and any water sports you plan are covered, and whether mountain rescue is included. SafetyWing, for example, excludes search and rescue.</li>
+<li><b>Rental cars:</b> damage to the car is normally handled by the rental company's cover, not travel insurance. See <a href="/plan/getting-around/">getting around Kyushu</a>.</li>
+<li><b>Your credit card:</b> some include travel insurance, so see what you already have.</li>
+</ul>
+<h2 id="options">Insurance options compared</h2>
+<p>The first two are for trips. The last two are for people moving to Japan or staying long term.</p>
+""" + insurance_table("moving to Japan") + """
+<p>Read the full policy wording before you buy, especially the age, activity and pre-existing condition rules.</p>
+<h2 id="when">When to buy</h2>
+<p>Buy when you book, so that any cancellation cover starts early. If you're already in Japan, the national tourism organization lists policies you can buy after arrival.</p>
+""",
+"faq": [
+    ("Do I need travel insurance to visit Kyushu?", "It isn't mandatory, but Japan strongly recommends it. Visitors pay the full cost of medical treatment themselves."),
+    ("Can I buy travel insurance after arriving in Japan?", "Yes, some policies can be bought after you arrive. Japan's national tourism organization lists them."),
+],
+"sources": [("JNTO: travel insurance (official)", "https://www.japan.travel/en/plan/travel-insurance-in-japan/"), ("SafetyWing: Nomad Insurance policy wording", "https://safetywing.com/nomad-insurance/policy"), ("Genki: what Genki Traveler covers", "https://help.genki.world/en/articles/10769959-what-is-covered-by-genki-traveler")],
+"related": ["/plan/getting-there/", "/plan/best-time-to-visit/", "/plan/getting-around/"],
 },
 ]
 
