@@ -584,5 +584,8 @@ PAGES = [
 },
 ]
 
+from mail_vpn import add_mail_vpn  # noqa: E402
+PAGES = add_mail_vpn(PAGES)
+
 for _p in PAGES:
     _p["body"] = (_p["body"].replace("{AFF}", AFF).replace("{CARS}", CARS).replace("{INSURANCE}", INSURANCE))
