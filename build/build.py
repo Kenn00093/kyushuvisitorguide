@@ -24,7 +24,8 @@ CSS_VERSION = hashlib.md5((STATIC / "style.css").read_bytes()).hexdigest()[:8]
 PAGE_BY_PATH = {p["path"]: p for p in PAGES}
 from booking import STAY  # Booking.com (CJ) boxes
 for _path, _html in STAY.items():
-    PAGE_BY_PATH[_path]["body"] += _html
+    if _path in PAGE_BY_PATH:
+        PAGE_BY_PATH[_path]["body"] += _html
 
 
 def text(s):
@@ -282,6 +283,8 @@ def hub_page(path, h1, title, description, intro, segs):
         f'<span class="card-title">{p["h1"]}</span><span class="card-text">{p["description"]}</span></a></li>'
         for p in items)
     inner = intro + (f'<ul class="cards">{cards}</ul>' if cards else "")
+    if path in STAY:
+        inner += '<div style="margin-top:1.75rem">' + STAY[path] + '</div><p class="small">Some links on this page are affiliate links.</p>'
     body = f"""
 <article class="article">
   <div class="wrap article-head"><p class="kicker">Guides</p><h1>{h1}</h1></div>

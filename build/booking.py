@@ -37,4 +37,8 @@ STAY = {path: _box(place, what) for path, place, what in [
     ("/onsen/beppu/", "Beppu, Oita", "onsen hotels and ryokan in Beppu"),
     ("/onsen/yufuin/", "Yufuin, Oita", "ryokan in Yufuin"),
     ("/onsen/kurokawa/", "Kurokawa Onsen, Kumamoto", "ryokan in Kurokawa Onsen"),
+    ('/where-to-stay/', 'Kyushu, Japan', 'hotels across Kyushu'),
+    ('/plan/kyushu-itinerary/', 'Kyushu, Japan', 'hotels for each stop on your route'),
+    ('/plan/getting-there/', 'Fukuoka, Japan', 'hotels in Fukuoka for your first night'),
+    ('/things-to-do/gunkanjima/', 'Nagasaki, Japan', 'hotels in Nagasaki'),
 ]}
