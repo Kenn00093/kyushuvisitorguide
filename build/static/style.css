@@ -228,3 +228,5 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--c) 6%, transpare
 .more-guides a { color: var(--cs); text-decoration: none; }
 .more-guides a:hover { text-decoration: underline; }
 .brand img { background: none; }
+/* Keep wide tables scrolling inside the page on phones */
+@media (max-width: 900px) { .article-grid { grid-template-columns: minmax(0, 1fr); } }
