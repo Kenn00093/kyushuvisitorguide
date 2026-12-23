@@ -2,30 +2,20 @@
 
 SITE_NAME = "Kyushu Visitor Guide"
 
-HOME_IMG_DATA = {"title": "Le volcan Sakurajima et la ville - A70945X.jpg", "license": "CC BY-SA 4.0", "artist": "Dumas Roger",
-                 "w": 1280, "h": 950, "alt": "The Sakurajima volcano rising across the bay from Kagoshima city"}
+HOME_IMG_DATA = {"title": "Shiroyama (Shiroyamacho, Kagoshima) VLux5 hdsr 07.jpg", "license": "CC BY 4.0", "artist": "Hyppolyte de Saint-Rambert",
+                 "w": 1280, "h": 960, "alt": "Sakurajima volcano smoking across the bay from Kagoshima city"}
 
 HOME_TITLE = "Kyushu Visitor Guide: Fukuoka, Onsen, Volcanoes and the JR Kyushu Rail Pass"
 HOME_DESC = ("A practical, up-to-date guide to Kyushu: Fukuoka's yatai, Nagasaki, Kumamoto, Kagoshima and Sakurajima, "
              "the onsen towns of Beppu, Yufuin and Kurokawa, and the JR Kyushu Rail Pass, with every price and date checked.")
 
 HOME_HTML = """
-<section class="hero">
-  <div class="wrap hero-inner">
-    <p class="kicker">Kyushu travel guide</p>
-    <h1>Kyushu, planned properly</h1>
-    <p class="lead">Hot spring towns, active volcanoes, castle cities and Japan's best street food stalls. Every price, timetable and booking rule is checked against official sources and dated, so you can plan with confidence.</p>
-    {figure}
-  </div>
-</section>
+{hero}
 <section class="wrap answer" aria-labelledby="quick-title">
   <h2 id="quick-title">Kyushu in one paragraph</h2>
   <p>Kyushu is Japan's third-largest island, at the south-western end of the main chain. Most visitors fly into Fukuoka, whose airport is five minutes by subway from Hakata Station, or arrive by Shinkansen from Osaka or Tokyo. The Kyushu Shinkansen runs south through Kumamoto to Kagoshima, and the JR Kyushu Rail Pass covers it along with the sightseeing trains. The island is known for onsen (Beppu, Yufuin, Kurokawa), volcanoes (Aso and Sakurajima), Nagasaki's unique history and Fukuoka's food. Spring and autumn have the best weather; June is rainy and late summer brings typhoons.</p>
 </section>
-<section class="wrap" style="margin-top:44px;padding-bottom:56px" aria-labelledby="guides-title">
-  <h2 id="guides-title">Latest guides</h2>
-  <ul class="cards">{cards}</ul>
-</section>
+{groups}
 """
 
 HUBS = {
@@ -70,7 +60,7 @@ PRIVACY = """
 <h2 id="logs">Server logs</h2>
 <p>Our hosting provider, Cloudflare, may keep standard technical logs (such as IP addresses) for security and performance.</p>
 <h2 id="photos">Photos</h2>
-<p>Photos on our guides are freely licensed images from Wikimedia Commons, credited under each photo. They load from Wikimedia's servers, which may log standard technical data such as your IP address under the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener" target="_blank">Wikimedia privacy policy</a>.</p>
+<p>Photos on our guides are freely licensed images from Wikimedia Commons, credited under each photo and on our <a href="/photo-credits/">photo credits page</a>. They load from Wikimedia's servers, which may log standard technical data such as your IP address under the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener" target="_blank">Wikimedia privacy policy</a>.</p>
 <h2 id="links">Links to other sites</h2>
 <p>Booking partners and other external sites have their own privacy policies.</p>
 """
