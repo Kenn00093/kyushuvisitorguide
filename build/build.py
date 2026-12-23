@@ -14,6 +14,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+from titles import short_title
 from config import LANG, NAV, SECTIONS, SITE_LIVE, SITE_NAME, SITE_TAGLINE, SITE_URL, SITE_CODE, THEME_COLOR, BOOK_WORD, SOURCES_NOTE
 from content import PAGES
 
@@ -133,14 +134,14 @@ def layout(*, path, title, description, body, current="", schema=None, og_type="
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>{short_title(path, title)}</title>
 <meta name="description" content="{description}">
 {robots}
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:title" content="{title}">
+<meta property="og:title" content="{short_title(path, title)}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image or SITE_URL + '/assets/og-image.png'}">
